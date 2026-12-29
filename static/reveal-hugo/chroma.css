@@ -1,6 +1,6 @@
 /* Generated using: hugo gen chromastyles --style=github */
 
-/* Background */ .bg { background-color:#f7f7f7; }
+/* Background */ .chroma.bg { background-color:#f7f7f7; }
 /* PreWrapper */ .chroma { background-color:#f7f7f7;-webkit-text-size-adjust:none; }
 /* Error */ .chroma .err { color:#f6f8fa;background-color:#82071e }
 /* LineLink */ .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
@@ -156,7 +156,7 @@
 /* Reveal-Hugo modern code card & CJK-safe monospace typography */
 .reveal pre,
 .reveal code,
-.reveal .highlight pre.chroma code {
+.reveal .slides div.highlight pre.chroma code {
   font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   font-variant-ligatures: none;
 }
@@ -169,7 +169,7 @@
   z-index: auto;
 }
 
-.reveal .highlight {
+.reveal .slides div.highlight:has(> .chroma) {
   margin: 20px auto;
   width: fit-content;
   min-width: 62%;
@@ -177,7 +177,7 @@
   box-sizing: border-box;
 }
 
-.reveal .highlight pre.chroma,
+.reveal .slides div.highlight pre.chroma,
 .reveal pre {
   width: 100%;
   margin: 0 auto;
@@ -193,8 +193,8 @@
   overflow: hidden;
 }
 
-.reveal.has-dark-background .highlight pre.chroma,
-section.has-dark-background .highlight pre.chroma,
+.reveal.has-dark-background .slides div.highlight pre.chroma,
+section.has-dark-background div.highlight pre.chroma,
 .reveal.has-dark-background pre,
 section.has-dark-background pre {
   background-color: #161b22;
@@ -203,7 +203,7 @@ section.has-dark-background pre {
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
-.reveal .highlight pre.chroma code,
+.reveal .slides div.highlight pre.chroma code,
 .reveal pre code {
   display: block;
   padding: 16px 22px;
