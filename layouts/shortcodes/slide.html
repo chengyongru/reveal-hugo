@@ -25,7 +25,9 @@
   {{- with $.Site.Params.reveal_hugo.templates -}}
     {{- $scratch.Add "templateParams" . -}}
   {{- end -}}
-  {{- if ne $.Page.File.LogicalName "_index.md" -}}
+  {{- $logicalName := "" -}}
+  {{- with $.Page.File -}}{{- $logicalName = .LogicalName -}}{{- end -}}
+  {{- if ne $logicalName "_index.md" -}}
     {{- $scratch.Add "templateParams" ($.Site.GetPage $.Page.Section).Params.reveal_hugo.templates -}}
   {{- end -}}
   {{- with $.Page.Params.reveal_hugo.templates -}}

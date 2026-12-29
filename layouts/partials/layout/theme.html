@@ -22,6 +22,9 @@
   {{- $highlight_theme := $.Param "reveal_hugo.highlight_theme" | default "default" -}}
   <link rel="stylesheet" href="{{ printf "%s/%s.min.css" $highlight_location $highlight_theme | relURL }}">
 {{- end }}
+{{- if ($.Param "reveal_hugo.load_chroma_css" | default true) -}}
+<link rel="stylesheet" href="{{ "reveal-hugo/chroma.css" | relURL }}" id="chroma_css">
+{{- end -}}
 {{- $custom_css := $.Param "reveal_hugo.custom_css" -}}
 {{- if $custom_css -}}
 <link rel="stylesheet" href="{{ $custom_css | relURL }}" id="custom_css">

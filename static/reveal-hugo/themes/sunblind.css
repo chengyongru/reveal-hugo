@@ -27,8 +27,6 @@
   }
 
 */
-@import url(https://fonts.googleapis.com/css?family=Lato:300,700);
-@import url(https://fonts.googleapis.com/css?family=Lora:700);
 section.has-light-background, section.has-light-background h1, section.has-light-background h2, section.has-light-background h3, section.has-light-background h4, section.has-light-background h5, section.has-light-background h6 {
   color: #141414; }
 
@@ -36,7 +34,10 @@ section.has-light-background, section.has-light-background h1, section.has-light
   right: 50px;
   bottom: 50px; }
 
-.line {
+.line.top,
+.line.bottom,
+.line.left,
+.line.right {
   content: '';
   position: fixed;
   background: #f6f195;
@@ -84,7 +85,7 @@ body {
   background-color: #fff; }
 
 .reveal {
-  font-family: "Lato", serif;
+  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   font-size: 32px;
   font-weight: normal;
   color: #363636; }
@@ -115,7 +116,7 @@ body {
 .reveal h6 {
   margin: 0 0 20px 0;
   color: #141414;
-  font-family: "Lora", sans-serif;
+  font-family: "Lora", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: normal;
@@ -214,21 +215,23 @@ body {
   width: 90%;
   margin: 20px auto;
   text-align: left;
-  font-size: 0.55em;
-  font-family: monospace;
-  line-height: 1.2em;
+  font-size: 0.56em;
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", monospace;
+  line-height: 1.55;
   word-wrap: break-word;
-  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.3); }
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
 
 .reveal code {
-  font-family: monospace;
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", monospace;
   text-transform: none; }
 
 .reveal pre code {
   display: block;
-  padding: 5px;
+  padding: 16px 22px;
+  box-sizing: border-box;
   overflow: auto;
-  max-height: 400px;
+  max-height: 440px;
   word-wrap: normal; }
 
 .reveal table {

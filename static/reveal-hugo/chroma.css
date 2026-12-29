@@ -1,0 +1,259 @@
+/* Generated using: hugo gen chromastyles --style=github */
+
+/* Background */ .bg { background-color:#f7f7f7; }
+/* PreWrapper */ .chroma { background-color:#f7f7f7;-webkit-text-size-adjust:none; }
+/* Error */ .chroma .err { color:#f6f8fa;background-color:#82071e }
+/* LineLink */ .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+/* LineTableTD */ .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+/* LineTable */ .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+/* LineHighlight */ .chroma .hl { background-color:#dedede }
+/* LineNumbersTable */ .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+/* LineNumbers */ .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#7f7f7f }
+/* Line */ .chroma .line { display:flex; }
+/* Keyword */ .chroma .k { color:#cf222e }
+/* KeywordConstant */ .chroma .kc { color:#cf222e }
+/* KeywordDeclaration */ .chroma .kd { color:#cf222e }
+/* KeywordNamespace */ .chroma .kn { color:#cf222e }
+/* KeywordPseudo */ .chroma .kp { color:#cf222e }
+/* KeywordReserved */ .chroma .kr { color:#cf222e }
+/* KeywordType */ .chroma .kt { color:#cf222e }
+/* NameAttribute */ .chroma .na { color:#1f2328 }
+/* NameClass */ .chroma .nc { color:#1f2328 }
+/* NameConstant */ .chroma .no { color:#0550ae }
+/* NameDecorator */ .chroma .nd { color:#0550ae }
+/* NameEntity */ .chroma .ni { color:#6639ba }
+/* NameLabel */ .chroma .nl { color:#900;font-weight:bold }
+/* NameNamespace */ .chroma .nn { color:#24292e }
+/* NameOther */ .chroma .nx { color:#1f2328 }
+/* NameTag */ .chroma .nt { color:#0550ae }
+/* NameBuiltin */ .chroma .nb { color:#6639ba }
+/* NameBuiltinPseudo */ .chroma .bp { color:#6a737d }
+/* NameVariable */ .chroma .nv { color:#953800 }
+/* NameVariableClass */ .chroma .vc { color:#953800 }
+/* NameVariableGlobal */ .chroma .vg { color:#953800 }
+/* NameVariableInstance */ .chroma .vi { color:#953800 }
+/* NameVariableMagic */ .chroma .vm { color:#953800 }
+/* NameFunction */ .chroma .nf { color:#6639ba }
+/* NameFunctionMagic */ .chroma .fm { color:#6639ba }
+/* LiteralString */ .chroma .s { color:#0a3069 }
+/* LiteralStringAffix */ .chroma .sa { color:#0a3069 }
+/* LiteralStringBacktick */ .chroma .sb { color:#0a3069 }
+/* LiteralStringChar */ .chroma .sc { color:#0a3069 }
+/* LiteralStringDelimiter */ .chroma .dl { color:#0a3069 }
+/* LiteralStringDoc */ .chroma .sd { color:#0a3069 }
+/* LiteralStringDouble */ .chroma .s2 { color:#0a3069 }
+/* LiteralStringEscape */ .chroma .se { color:#0a3069 }
+/* LiteralStringHeredoc */ .chroma .sh { color:#0a3069 }
+/* LiteralStringInterpol */ .chroma .si { color:#0a3069 }
+/* LiteralStringOther */ .chroma .sx { color:#0a3069 }
+/* LiteralStringRegex */ .chroma .sr { color:#0a3069 }
+/* LiteralStringSingle */ .chroma .s1 { color:#0a3069 }
+/* LiteralStringSymbol */ .chroma .ss { color:#032f62 }
+/* LiteralNumber */ .chroma .m { color:#0550ae }
+/* LiteralNumberBin */ .chroma .mb { color:#0550ae }
+/* LiteralNumberFloat */ .chroma .mf { color:#0550ae }
+/* LiteralNumberHex */ .chroma .mh { color:#0550ae }
+/* LiteralNumberInteger */ .chroma .mi { color:#0550ae }
+/* LiteralNumberIntegerLong */ .chroma .il { color:#0550ae }
+/* LiteralNumberOct */ .chroma .mo { color:#0550ae }
+/* Operator */ .chroma .o { color:#0550ae }
+/* OperatorWord */ .chroma .ow { color:#0550ae }
+/* OperatorReserved */ .chroma .or { color:#0550ae }
+/* Punctuation */ .chroma .p { color:#1f2328 }
+/* Comment */ .chroma .c { color:#57606a }
+/* CommentHashbang */ .chroma .ch { color:#57606a }
+/* CommentMultiline */ .chroma .cm { color:#57606a }
+/* CommentSingle */ .chroma .c1 { color:#57606a }
+/* CommentSpecial */ .chroma .cs { color:#57606a }
+/* CommentPreproc */ .chroma .cp { color:#57606a }
+/* CommentPreprocFile */ .chroma .cpf { color:#57606a }
+/* GenericDeleted */ .chroma .gd { color:#82071e;background-color:#ffebe9 }
+/* GenericEmph */ .chroma .ge { color:#1f2328 }
+/* GenericInserted */ .chroma .gi { color:#116329;background-color:#dafbe1 }
+/* GenericOutput */ .chroma .go { color:#1f2328 }
+/* GenericUnderline */ .chroma .gl { text-decoration:underline }
+/* TextWhitespace */ .chroma .w { color:#fff }
+
+/* Adaptive dark palette (hugo gen chromastyles --style=github-dark) */
+/* PreWrapper */ .reveal.has-dark-background .chroma, section.has-dark-background .chroma { color:#e6edf3;background-color:#0d1117;-webkit-text-size-adjust:none; }
+/* Error */ .reveal.has-dark-background .chroma .err, section.has-dark-background .chroma .err { color:#f85149 }
+/* LineLink */ .reveal.has-dark-background .chroma .lnlinks, section.has-dark-background .chroma .lnlinks { outline:none;text-decoration:none;color:inherit }
+/* LineTableTD */ .reveal.has-dark-background .chroma .lntd, section.has-dark-background .chroma .lntd { vertical-align:top;padding:0;margin:0;border:0; }
+/* LineTable */ .reveal.has-dark-background .chroma .lntable, section.has-dark-background .chroma .lntable { border-spacing:0;padding:0;margin:0;border:0; }
+/* LineHighlight */ .reveal.has-dark-background .chroma .hl, section.has-dark-background .chroma .hl { background-color:#6e7681 }
+/* LineNumbersTable */ .reveal.has-dark-background .chroma .lnt, section.has-dark-background .chroma .lnt { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#737679 }
+/* LineNumbers */ .reveal.has-dark-background .chroma .ln, section.has-dark-background .chroma .ln { white-space:pre;-webkit-user-select:none;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#6e7681 }
+/* Line */ .reveal.has-dark-background .chroma .line, section.has-dark-background .chroma .line { display:flex; }
+/* Keyword */ .reveal.has-dark-background .chroma .k, section.has-dark-background .chroma .k { color:#ff7b72 }
+/* KeywordConstant */ .reveal.has-dark-background .chroma .kc, section.has-dark-background .chroma .kc { color:#79c0ff }
+/* KeywordDeclaration */ .reveal.has-dark-background .chroma .kd, section.has-dark-background .chroma .kd { color:#ff7b72 }
+/* KeywordNamespace */ .reveal.has-dark-background .chroma .kn, section.has-dark-background .chroma .kn { color:#ff7b72 }
+/* KeywordPseudo */ .reveal.has-dark-background .chroma .kp, section.has-dark-background .chroma .kp { color:#79c0ff }
+/* KeywordReserved */ .reveal.has-dark-background .chroma .kr, section.has-dark-background .chroma .kr { color:#ff7b72 }
+/* KeywordType */ .reveal.has-dark-background .chroma .kt, section.has-dark-background .chroma .kt { color:#ff7b72 }
+/* NameClass */ .reveal.has-dark-background .chroma .nc, section.has-dark-background .chroma .nc { color:#f0883e;font-weight:bold }
+/* NameConstant */ .reveal.has-dark-background .chroma .no, section.has-dark-background .chroma .no { color:#79c0ff;font-weight:bold }
+/* NameDecorator */ .reveal.has-dark-background .chroma .nd, section.has-dark-background .chroma .nd { color:#d2a8ff;font-weight:bold }
+/* NameEntity */ .reveal.has-dark-background .chroma .ni, section.has-dark-background .chroma .ni { color:#ffa657 }
+/* NameException */ .reveal.has-dark-background .chroma .ne, section.has-dark-background .chroma .ne { color:#f0883e;font-weight:bold }
+/* NameLabel */ .reveal.has-dark-background .chroma .nl, section.has-dark-background .chroma .nl { color:#79c0ff;font-weight:bold }
+/* NameNamespace */ .reveal.has-dark-background .chroma .nn, section.has-dark-background .chroma .nn { color:#ff7b72 }
+/* NameOther */ .reveal.has-dark-background .chroma .nx, section.has-dark-background .chroma .nx { color:#e6edf3 }
+/* NameProperty */ .reveal.has-dark-background .chroma .py, section.has-dark-background .chroma .py { color:#79c0ff }
+/* NameTag */ .reveal.has-dark-background .chroma .nt, section.has-dark-background .chroma .nt { color:#7ee787 }
+/* NameVariable */ .reveal.has-dark-background .chroma .nv, section.has-dark-background .chroma .nv { color:#79c0ff }
+/* NameVariableClass */ .reveal.has-dark-background .chroma .vc, section.has-dark-background .chroma .vc { color:#79c0ff }
+/* NameVariableGlobal */ .reveal.has-dark-background .chroma .vg, section.has-dark-background .chroma .vg { color:#79c0ff }
+/* NameVariableInstance */ .reveal.has-dark-background .chroma .vi, section.has-dark-background .chroma .vi { color:#79c0ff }
+/* NameVariableMagic */ .reveal.has-dark-background .chroma .vm, section.has-dark-background .chroma .vm { color:#79c0ff }
+/* NameFunction */ .reveal.has-dark-background .chroma .nf, section.has-dark-background .chroma .nf { color:#d2a8ff;font-weight:bold }
+/* NameFunctionMagic */ .reveal.has-dark-background .chroma .fm, section.has-dark-background .chroma .fm { color:#d2a8ff;font-weight:bold }
+/* Literal */ .reveal.has-dark-background .chroma .l, section.has-dark-background .chroma .l { color:#a5d6ff }
+/* LiteralDate */ .reveal.has-dark-background .chroma .ld, section.has-dark-background .chroma .ld { color:#79c0ff }
+/* LiteralString */ .reveal.has-dark-background .chroma .s, section.has-dark-background .chroma .s { color:#a5d6ff }
+/* LiteralStringAffix */ .reveal.has-dark-background .chroma .sa, section.has-dark-background .chroma .sa { color:#79c0ff }
+/* LiteralStringBacktick */ .reveal.has-dark-background .chroma .sb, section.has-dark-background .chroma .sb { color:#a5d6ff }
+/* LiteralStringChar */ .reveal.has-dark-background .chroma .sc, section.has-dark-background .chroma .sc { color:#a5d6ff }
+/* LiteralStringDelimiter */ .reveal.has-dark-background .chroma .dl, section.has-dark-background .chroma .dl { color:#79c0ff }
+/* LiteralStringDoc */ .reveal.has-dark-background .chroma .sd, section.has-dark-background .chroma .sd { color:#a5d6ff }
+/* LiteralStringDouble */ .reveal.has-dark-background .chroma .s2, section.has-dark-background .chroma .s2 { color:#a5d6ff }
+/* LiteralStringEscape */ .reveal.has-dark-background .chroma .se, section.has-dark-background .chroma .se { color:#79c0ff }
+/* LiteralStringHeredoc */ .reveal.has-dark-background .chroma .sh, section.has-dark-background .chroma .sh { color:#79c0ff }
+/* LiteralStringInterpol */ .reveal.has-dark-background .chroma .si, section.has-dark-background .chroma .si { color:#a5d6ff }
+/* LiteralStringOther */ .reveal.has-dark-background .chroma .sx, section.has-dark-background .chroma .sx { color:#a5d6ff }
+/* LiteralStringRegex */ .reveal.has-dark-background .chroma .sr, section.has-dark-background .chroma .sr { color:#79c0ff }
+/* LiteralStringSingle */ .reveal.has-dark-background .chroma .s1, section.has-dark-background .chroma .s1 { color:#a5d6ff }
+/* LiteralStringSymbol */ .reveal.has-dark-background .chroma .ss, section.has-dark-background .chroma .ss { color:#a5d6ff }
+/* LiteralNumber */ .reveal.has-dark-background .chroma .m, section.has-dark-background .chroma .m { color:#a5d6ff }
+/* LiteralNumberBin */ .reveal.has-dark-background .chroma .mb, section.has-dark-background .chroma .mb { color:#a5d6ff }
+/* LiteralNumberFloat */ .reveal.has-dark-background .chroma .mf, section.has-dark-background .chroma .mf { color:#a5d6ff }
+/* LiteralNumberHex */ .reveal.has-dark-background .chroma .mh, section.has-dark-background .chroma .mh { color:#a5d6ff }
+/* LiteralNumberInteger */ .reveal.has-dark-background .chroma .mi, section.has-dark-background .chroma .mi { color:#a5d6ff }
+/* LiteralNumberIntegerLong */ .reveal.has-dark-background .chroma .il, section.has-dark-background .chroma .il { color:#a5d6ff }
+/* LiteralNumberOct */ .reveal.has-dark-background .chroma .mo, section.has-dark-background .chroma .mo { color:#a5d6ff }
+/* Operator */ .reveal.has-dark-background .chroma .o, section.has-dark-background .chroma .o { color:#ff7b72;font-weight:bold }
+/* OperatorWord */ .reveal.has-dark-background .chroma .ow, section.has-dark-background .chroma .ow { color:#ff7b72;font-weight:bold }
+/* OperatorReserved */ .reveal.has-dark-background .chroma .or, section.has-dark-background .chroma .or { color:#ff7b72;font-weight:bold }
+/* Comment */ .reveal.has-dark-background .chroma .c, section.has-dark-background .chroma .c { color:#8b949e;font-style:italic }
+/* CommentHashbang */ .reveal.has-dark-background .chroma .ch, section.has-dark-background .chroma .ch { color:#8b949e;font-style:italic }
+/* CommentMultiline */ .reveal.has-dark-background .chroma .cm, section.has-dark-background .chroma .cm { color:#8b949e;font-style:italic }
+/* CommentSingle */ .reveal.has-dark-background .chroma .c1, section.has-dark-background .chroma .c1 { color:#8b949e;font-style:italic }
+/* CommentSpecial */ .reveal.has-dark-background .chroma .cs, section.has-dark-background .chroma .cs { color:#8b949e;font-weight:bold;font-style:italic }
+/* CommentPreproc */ .reveal.has-dark-background .chroma .cp, section.has-dark-background .chroma .cp { color:#8b949e;font-weight:bold;font-style:italic }
+/* CommentPreprocFile */ .reveal.has-dark-background .chroma .cpf, section.has-dark-background .chroma .cpf { color:#8b949e;font-weight:bold;font-style:italic }
+/* GenericDeleted */ .reveal.has-dark-background .chroma .gd, section.has-dark-background .chroma .gd { color:#ffa198;background-color:#490202 }
+/* GenericEmph */ .reveal.has-dark-background .chroma .ge, section.has-dark-background .chroma .ge { font-style:italic }
+/* GenericError */ .reveal.has-dark-background .chroma .gr, section.has-dark-background .chroma .gr { color:#ffa198 }
+/* GenericHeading */ .reveal.has-dark-background .chroma .gh, section.has-dark-background .chroma .gh { color:#79c0ff;font-weight:bold }
+/* GenericInserted */ .reveal.has-dark-background .chroma .gi, section.has-dark-background .chroma .gi { color:#56d364;background-color:#0f5323 }
+/* GenericOutput */ .reveal.has-dark-background .chroma .go, section.has-dark-background .chroma .go { color:#8b949e }
+/* GenericPrompt */ .reveal.has-dark-background .chroma .gp, section.has-dark-background .chroma .gp { color:#8b949e }
+/* GenericStrong */ .reveal.has-dark-background .chroma .gs, section.has-dark-background .chroma .gs { font-weight:bold }
+/* GenericSubheading */ .reveal.has-dark-background .chroma .gu, section.has-dark-background .chroma .gu { color:#79c0ff }
+/* GenericTraceback */ .reveal.has-dark-background .chroma .gt, section.has-dark-background .chroma .gt { color:#ff7b72 }
+/* GenericUnderline */ .reveal.has-dark-background .chroma .gl, section.has-dark-background .chroma .gl { text-decoration:underline }
+/* TextWhitespace */ .reveal.has-dark-background .chroma .w, section.has-dark-background .chroma .w { color:#6e7681 }
+/* Reveal-Hugo modern code card & CJK-safe monospace typography */
+.reveal pre,
+.reveal code,
+.reveal .highlight pre.chroma code {
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-variant-ligatures: none;
+}
+
+/* Guard Chroma line spans against any theme global .line rules */
+.reveal .chroma .line {
+  display: flex;
+  position: static;
+  background: transparent;
+  z-index: auto;
+}
+
+.reveal .highlight {
+  margin: 20px auto;
+  width: fit-content;
+  min-width: 62%;
+  max-width: 90%;
+  box-sizing: border-box;
+}
+
+.reveal .highlight pre.chroma,
+.reveal pre {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 0.56em;
+  line-height: 1.58;
+  background-color: #f6f8fa;
+  color: #1f2328;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+.reveal.has-dark-background .highlight pre.chroma,
+section.has-dark-background .highlight pre.chroma,
+.reveal.has-dark-background pre,
+section.has-dark-background pre {
+  background-color: #161b22;
+  color: #e6edf3;
+  border: 1px solid #30363d;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.reveal .highlight pre.chroma code,
+.reveal pre code {
+  display: block;
+  padding: 16px 22px;
+  box-sizing: border-box;
+  background: transparent;
+  color: inherit;
+  line-height: 1.58;
+  max-height: 440px;
+  overflow: auto;
+}
+
+.reveal .chroma .gd {
+  display: inline-block;
+  width: 100%;
+  color: #82071e;
+  background-color: #ffebe9;
+}
+
+.reveal .chroma .gi {
+  display: inline-block;
+  width: 100%;
+  color: #116329;
+  background-color: #dafbe1;
+}
+
+.reveal.has-dark-background .chroma .gd,
+section.has-dark-background .chroma .gd {
+  color: #ffdcd7;
+  background-color: rgba(248, 81, 73, 0.18);
+}
+
+.reveal.has-dark-background .chroma .gi,
+section.has-dark-background .chroma .gi {
+  color: #aff5b4;
+  background-color: rgba(46, 160, 67, 0.18);
+}
+
+.reveal :not(pre) > code {
+  padding: 0.08em 0.34em;
+  margin: 0 0.06em;
+  font-size: 0.84em;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.reveal.has-dark-background :not(pre) > code,
+section.has-dark-background :not(pre) > code {
+  background-color: rgba(110, 118, 129, 0.25);
+  color: #e6edf3;
+  border-color: rgba(110, 118, 129, 0.45);
+}

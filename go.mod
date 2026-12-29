@@ -1,3 +1,3 @@
-module github.com/joshed-io/reveal-hugo
+module github.com/chengyongru/reveal-hugo
 
-go 1.12
+go 1.18
