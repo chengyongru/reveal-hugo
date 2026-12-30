@@ -71,11 +71,20 @@
   <script type="text/javascript">
     mermaid.initialize({
       startOnLoad: false,
-      theme: {{ ($.Param "reveal_hugo.mermaid_theme" | default "default") }}
+      theme: {{ ($.Param "reveal_hugo.mermaid_theme" | default "default") }},
+      htmlLabels: false,
+      fontFamily: '"Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif',
+      flowchart: { htmlLabels: false, wrappingWidth: 360 },
+      state: { htmlLabels: false },
+      class: { htmlLabels: false }
     });
     let renderMermaid = (event) => {
-      if (!event || !event.currentSlide) return;
-      let mermaidElems = Array.from(event.currentSlide.querySelectorAll('.mermaid:not([data-processed])'));
+      let renderAll = document.documentElement.classList.contains('print-pdf')
+        || (typeof Reveal.isOverview === 'function' && Reveal.isOverview());
+      let root = renderAll ? document : (event && event.currentSlide);
+      if (!root) return;
+      let selector = renderAll ? '.reveal .mermaid:not([data-processed])' : '.mermaid:not([data-processed])';
+      let mermaidElems = Array.from(root.querySelectorAll(selector));
       if (!mermaidElems.length) return;
       if (typeof mermaid.run === 'function') {
         mermaid.run({ nodes: mermaidElems });
@@ -88,6 +97,7 @@
     }
     Reveal.on('slidechanged', renderMermaid);
     Reveal.on('ready', renderMermaid);
+    Reveal.on('overviewshown', () => renderMermaid({ currentSlide: Reveal.getCurrentSlide() }));
   </script>
 {{ end }}
 
