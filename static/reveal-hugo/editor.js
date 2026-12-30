@@ -516,15 +516,15 @@
       document.documentElement.style.setProperty("--rh-editor-w", savedWidth);
     }
 
-    // Floating toggle button (clean SVG icon, aligned with presentation theme)
+    // Floating toggle button (discreet monochrome pill)
     const toggleBtn = document.createElement("button");
     toggleBtn.id = "rh-edit-toggle";
     toggleBtn.type = "button";
-    toggleBtn.title = "切换左右分栏编辑模式 (Ctrl+E)";
-    toggleBtn.innerHTML = `<span class="rh-toggle-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span>编辑</span><kbd>Ctrl+E</kbd>`;
+    toggleBtn.title = "编辑模式 (Ctrl+E)";
+    toggleBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>编辑</span>`;
     document.body.appendChild(toggleBtn);
 
-    // Editor panel (clean 2-bar minimalist studio)
+    // Editor panel (single-bar modern minimalist studio)
     const panel = document.createElement("aside");
     panel.id = "rh-editor-panel";
     panel.setAttribute("aria-label", "Markdown 实时编辑器");
@@ -535,30 +535,33 @@
             <button type="button" class="rh-tab rh-active" data-mode="single" role="tab">单页</button>
             <button type="button" class="rh-tab" data-mode="full" role="tab">全文</button>
           </div>
-          <select class="rh-slide-select" id="rh-slide-select" aria-label="跳转页面"></select>
+          <span class="rh-divider" aria-hidden="true"></span>
+          <div class="rh-select-wrap">
+            <select class="rh-slide-select" id="rh-slide-select" aria-label="跳转页面"></select>
+            <svg class="rh-select-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <button type="button" class="rh-icon-btn" id="rh-add-slide-btn" title="在当前页后新建幻灯片" aria-label="新建幻灯片">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <button type="button" class="rh-icon-btn rh-icon-btn-danger" id="rh-del-slide-btn" title="删除当前幻灯片" aria-label="删除当前幻灯片">
+            <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          </button>
         </div>
         <div class="rh-header-right">
           <span class="rh-save-state" id="rh-save-state">已同步</span>
-          <label class="rh-autosave-label" title="停顿 1.2 秒后自动保存到本地文件">
-            <input type="checkbox" id="rh-autosave-chk">自动
+          <label class="rh-autosave-label" id="rh-autosave-label" title="停顿 1.2 秒后自动保存到磁盘">
+            <input type="checkbox" class="rh-sr-only" id="rh-autosave-chk">
+            <span class="rh-dot" aria-hidden="true"></span>
+            <span>自动</span>
           </label>
-          <button type="button" class="rh-btn rh-btn-primary" id="rh-save-btn" title="保存到磁盘 (Ctrl+S)">保存</button>
-          <button type="button" class="rh-btn rh-btn-icon" id="rh-download-btn" title="下载 Markdown 文件" aria-label="下载"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-          <button type="button" class="rh-btn rh-btn-icon" id="rh-close-btn" title="退出编辑模式 (Ctrl+E)" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <button type="button" class="rh-save-btn" id="rh-save-btn" title="保存到磁盘 (Ctrl+S)">保存</button>
+          <button type="button" class="rh-icon-btn" id="rh-download-btn" title="导出 Markdown 文件" aria-label="导出">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button type="button" class="rh-icon-btn" id="rh-close-btn" title="退出编辑模式 (Ctrl+E)" aria-label="关闭">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
-      </div>
-      <div class="rh-toolbar">
-        <button type="button" class="rh-tool-btn" data-insert="h3">标题</button>
-        <button type="button" class="rh-tool-btn" data-insert="bullet">要点</button>
-        <button type="button" class="rh-tool-btn" data-insert="bold">加粗</button>
-        <button type="button" class="rh-tool-btn" data-insert="table">表格</button>
-        <button type="button" class="rh-tool-btn" data-insert="code">代码</button>
-        <button type="button" class="rh-tool-btn" data-insert="mermaid">流程图</button>
-        <button type="button" class="rh-tool-btn" data-insert="wrap" id="rh-softwrap-btn" title="切换自动换行">折行</button>
-        <span class="rh-toolbar-spacer"></span>
-        <button type="button" class="rh-tool-btn" id="rh-add-slide-btn" title="在当前页后插入新幻灯片">+ 新建页</button>
-        <span class="rh-toolbar-sep" aria-hidden="true"></span>
-        <button type="button" class="rh-tool-btn rh-btn-danger" id="rh-del-slide-btn" title="删除当前幻灯片">删除</button>
       </div>
       <div class="rh-workspace">
         <div class="rh-code-wrap" id="rh-code-wrap">
@@ -567,10 +570,12 @@
         </div>
         <div class="rh-notes-pane" id="rh-notes-pane">
           <div class="rh-notes-header" id="rh-notes-header">
-            <span>演讲备注（{{% note %}}）</span>
-            <span id="rh-notes-toggle-icon">▾</span>
+            <span>演讲备注</span>
+            <span class="rh-notes-chevron" id="rh-notes-toggle-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
           </div>
-          <textarea class="rh-notes-textarea" id="rh-notes-editor" spellcheck="false" placeholder="填写本页演讲备注（不会显示在幻灯片正文，按 S 打开演讲者视图可见）..."></textarea>
+          <textarea class="rh-notes-textarea" id="rh-notes-editor" spellcheck="false" placeholder="添加本页演讲备注（按 S 在演讲者视图可见）…"></textarea>
         </div>
       </div>
       <div class="rh-footer">
@@ -599,17 +604,18 @@
     const saveBtn = panel.querySelector("#rh-save-btn");
     const downloadBtn = panel.querySelector("#rh-download-btn");
     const closeBtn = panel.querySelector("#rh-close-btn");
+    const autoSaveLabel = panel.querySelector("#rh-autosave-label");
     const autoSaveChk = panel.querySelector("#rh-autosave-chk");
     const saveStateEl = panel.querySelector("#rh-save-state");
     const gutterEl = panel.querySelector("#rh-gutter");
     const mainEditor = panel.querySelector("#rh-main-editor");
     const notesPane = panel.querySelector("#rh-notes-pane");
     const notesHeader = panel.querySelector("#rh-notes-header");
-    const notesToggleIcon = panel.querySelector("#rh-notes-toggle-icon");
     const notesEditor = panel.querySelector("#rh-notes-editor");
     const telemetryEl = panel.querySelector("#rh-telemetry");
 
     autoSaveChk.checked = localStorage.getItem(STORAGE_AUTOSAVE_KEY) === "1";
+    autoSaveLabel.classList.toggle("rh-on", autoSaveChk.checked);
 
     let toastTimer = null;
     function showToast(msg, actionLabel, onAction) {
@@ -621,7 +627,7 @@
       if (actionLabel && onAction) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "rh-btn rh-btn-primary";
+        btn.className = "rh-toast-btn";
         btn.textContent = actionLabel;
         btn.addEventListener("click", () => {
           toast.classList.remove("rh-show");
@@ -675,8 +681,7 @@
           opt.value = `${h}:${v}`;
           const title = extractSlideTitle(col.slides[v], h, v);
           const coord = col.isSection ? `${h + 1}.${v + 1}` : `${h + 1}`;
-          const indent = col.isSection && v > 0 ? "  └ " : "";
-          opt.textContent = `[${coord}] ${indent}${title}`;
+          opt.textContent = `${coord}  ${title}`;
           slideSelect.appendChild(opt);
         }
       }
@@ -819,9 +824,8 @@
       const sec = Reveal.getCurrentSlide();
       const idx = flatSlideIndex(curH, curV);
       const total = totalSlideCount();
-      const coord = doc.columns[curH] && doc.columns[curH].isSection ? `${curH + 1}.${curV + 1}` : `${curH + 1}`;
       if (!sec) {
-        telemetryEl.textContent = `第 ${idx}/${total} 页 (${coord})`;
+        telemetryEl.textContent = `${idx} / ${total}`;
         telemetryEl.className = "rh-telemetry";
         return;
       }
@@ -850,17 +854,17 @@
       }
 
       if (lastMermaidError) {
-        telemetryEl.textContent = `第 ${idx}/${total} 页 · ⚠ Mermaid 语法未完成`;
+        telemetryEl.textContent = `${idx} / ${total}  ·  Mermaid 语法待闭合`;
         telemetryEl.className = "rh-telemetry rh-warn";
       } else if (slideH > 500) {
-        telemetryEl.textContent = `第 ${idx}/${total} 页 · ⚠ 高度 ${slideH}/500px 偏高`;
+        telemetryEl.textContent = `${idx} / ${total}  ·  ${slideH} / 500 px 偏高`;
         telemetryEl.className = "rh-telemetry rh-warn";
       } else if (wraps.length > 0) {
-        telemetryEl.textContent = `第 ${idx}/${total} 页 · ⚠ 换行(${wraps.length}处): "${wraps[0]}"`;
+        telemetryEl.textContent = `${idx} / ${total}  ·  换行 ${wraps.length} 处`;
         telemetryEl.className = "rh-telemetry rh-warn";
       } else {
-        telemetryEl.textContent = `第 ${idx}/${total} 页 (${coord}) · 高度 ${slideH}/500px · 无换行 ✓`;
-        telemetryEl.className = "rh-telemetry rh-ok";
+        telemetryEl.textContent = `${idx} / ${total}  ·  ${slideH} px`;
+        telemetryEl.className = "rh-telemetry";
       }
     }
 
@@ -871,8 +875,9 @@
     function markDirty() {
       const currentFull = serializeDoc(doc);
       isDirty = normalizeLf(currentFull) !== lastSavedRaw;
+      panel.classList.toggle("rh-is-dirty", isDirty);
       if (isDirty) {
-        setSaveState("● 未保存", "dirty");
+        setSaveState("未保存", "dirty");
         if (autoSaveChk.checked) {
           clearTimeout(autoSaveTimer);
           autoSaveTimer = setTimeout(() => saveToDisk(true), 1200);
@@ -1020,39 +1025,6 @@
       onEditorChange();
     }
 
-    function insertAtCursor(snippet) {
-      const start = mainEditor.selectionStart;
-      const end = mainEditor.selectionEnd;
-      const val = mainEditor.value;
-      const needsLeadingNl = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
-      const inserted = needsLeadingNl + snippet;
-      mainEditor.value = val.slice(0, start) + inserted + val.slice(end);
-      mainEditor.focus();
-      mainEditor.selectionStart = mainEditor.selectionEnd = start + inserted.length;
-      onEditorChange();
-    }
-
-    panel.querySelectorAll(".rh-tool-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const kind = btn.getAttribute("data-insert");
-        if (kind === "h3") insertAtCursor("### 标题文字\n");
-        else if (kind === "bullet") insertAtCursor("+ **要点**：简要说明\n");
-        else if (kind === "bold") wrapSelection("**", "**", "重点文字");
-        else if (kind === "table") {
-          insertAtCursor("| 列一 | 列二 | 列三 |\n|------|------|------|\n| 内容 | 内容 | 内容 |\n");
-        } else if (kind === "code") {
-          insertAtCursor("```python\n# 示例代码\n```\n");
-        } else if (kind === "mermaid") {
-          insertAtCursor('```mermaid\nflowchart LR\n    A["步骤一"] --> B["步骤二"]\n```\n');
-        } else if (kind === "wrap") {
-          const wrapped = mainEditor.classList.toggle("rh-wrap-soft");
-          const wrapEl = panel.querySelector("#rh-code-wrap");
-          if (wrapEl) wrapEl.classList.toggle("rh-soft-mode", wrapped);
-          btn.classList.toggle("rh-tool-active", wrapped);
-        }
-      });
-    });
-
     // Mode tabs
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1087,6 +1059,9 @@
 
     // Add / delete slide
     addSlideBtn.addEventListener("click", async () => {
+      if (mode === "full") {
+        doc = parseDoc(mainEditor.value);
+      }
       const col = doc.columns[curH];
       const newSlide = "### 新幻灯片\n\n+ **要点一**：填写内容\n+ **要点二**：填写内容\n\n{{% note %}}\n这里写本页演讲者备注。\n{{% /note %}}";
       if (col.isSection) {
@@ -1105,6 +1080,9 @@
     });
 
     delSlideBtn.addEventListener("click", async () => {
+      if (mode === "full") {
+        doc = parseDoc(mainEditor.value);
+      }
       if (totalSlideCount() <= 1) {
         showToast("至少保留一页幻灯片");
         return;
@@ -1128,11 +1106,11 @@
 
     // Notes collapse toggle
     notesHeader.addEventListener("click", () => {
-      const collapsed = notesPane.classList.toggle("rh-collapsed");
-      notesToggleIcon.textContent = collapsed ? "▸" : "▾";
+      notesPane.classList.toggle("rh-collapsed");
     });
 
     autoSaveChk.addEventListener("change", () => {
+      autoSaveLabel.classList.toggle("rh-on", autoSaveChk.checked);
       localStorage.setItem(STORAGE_AUTOSAVE_KEY, autoSaveChk.checked ? "1" : "0");
     });
 
@@ -1241,7 +1219,7 @@
 
       const normalized = serializeDoc(doc);
       const diskPayload = restoreEol(normalized);
-      setSaveState("保存中...", "dirty");
+      setSaveState("保存中", "dirty");
 
       if (localHelperAvailable === null) {
         await probeLocalHelper();
@@ -1265,7 +1243,8 @@
         try {
           const fsRes = await saveViaFileSystemAccess(diskPayload, isAuto);
           if (fsRes === "aborted") {
-            setSaveState(isDirty ? "● 未保存" : "已同步", isDirty ? "dirty" : "saved");
+            panel.classList.toggle("rh-is-dirty", isDirty);
+            setSaveState(isDirty ? "未保存" : "已同步", isDirty ? "dirty" : "saved");
             return;
           }
           saved = fsRes === true;
@@ -1287,9 +1266,10 @@
 
       lastSavedRaw = normalizeLf(normalized);
       isDirty = false;
+      panel.classList.remove("rh-is-dirty");
       const now = new Date();
-      const ts = now.toTimeString().slice(0, 8);
-      setSaveState(`✓ 已保存 ${ts}`, "saved");
+      const ts = now.toTimeString().slice(0, 5);
+      setSaveState(`已保存 ${ts}`, "saved");
       if (!isAuto) showToast(`已保存到 ${meta.relPath || "_index.md"}`);
     }
 
@@ -1338,6 +1318,7 @@
               showToast("检测到磁盘文件已更新", "重新加载", () => {
                 lastSavedRaw = latestLf;
                 isDirty = false;
+                panel.classList.remove("rh-is-dirty");
                 doc = parseDoc(latestLf);
                 rebuildSlideSelect();
                 loadCurrentSlideIntoEditor();
@@ -1361,7 +1342,6 @@
 
     function syncThemePalette() {
       const revealEl = document.querySelector(".reveal");
-      const controlsEl = document.querySelector(".reveal .controls") || document.querySelector(".reveal .progress");
       let isDark = !!(revealEl && revealEl.classList.contains("has-dark-background"));
       if (!isDark) {
         const bgRgb = parseRgb(getComputedStyle(document.body).backgroundColor);
@@ -1371,22 +1351,6 @@
         }
       }
       [panel, toggleBtn, splitter, toast].forEach((el) => el.classList.toggle("rh-theme-dark", isDark));
-
-      if (controlsEl) {
-        const accentColor = getComputedStyle(controlsEl).color;
-        const rgb = parseRgb(accentColor);
-        // Ignore pure black/white fallback colors; inherit vivid theme accent (e.g. #FF4081)
-        if (rgb) {
-          const spread = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
-          if (spread > 24) {
-            document.documentElement.style.setProperty("--rh-accent", accentColor);
-            document.documentElement.style.setProperty(
-              "--rh-accent-soft",
-              `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${isDark ? 0.18 : 0.1})`
-            );
-          }
-        }
-      }
     }
 
     function setOpen(nextOpen) {
@@ -1433,7 +1397,7 @@
 
     splitter.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const minW = 320;
+      const minW = 380;
       const maxW = Math.round(window.innerWidth * 0.68);
       const nextPx = Math.max(minW, Math.min(maxW, e.clientX));
       const nextVal = `${nextPx}px`;
