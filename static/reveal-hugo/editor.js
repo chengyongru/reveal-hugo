@@ -849,8 +849,8 @@
       if (lastMermaidError) {
         telemetryEl.textContent = `${idx} / ${total}  ·  Mermaid 语法待闭合`;
         telemetryEl.className = "rh-telemetry rh-warn";
-      } else if (slideH > 500) {
-        telemetryEl.textContent = `${idx} / ${total}  ·  ${slideH} / 500 px 偏高`;
+      } else if (slideH > 620) {
+        telemetryEl.textContent = `${idx} / ${total}  ·  ${slideH} / 620 px 偏高`;
         telemetryEl.className = "rh-telemetry rh-warn";
       } else if (wraps.length > 0) {
         telemetryEl.textContent = `${idx} / ${total}  ·  换行 ${wraps.length} 处`;
