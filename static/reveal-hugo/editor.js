@@ -516,15 +516,15 @@
       document.documentElement.style.setProperty("--rh-editor-w", savedWidth);
     }
 
-    // Floating toggle button
+    // Floating toggle button (clean SVG icon, aligned with presentation theme)
     const toggleBtn = document.createElement("button");
     toggleBtn.id = "rh-edit-toggle";
     toggleBtn.type = "button";
     toggleBtn.title = "切换左右分栏编辑模式 (Ctrl+E)";
-    toggleBtn.innerHTML = `<span>✏️ 编辑</span><kbd>Ctrl+E</kbd>`;
+    toggleBtn.innerHTML = `<span class="rh-toggle-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span>编辑</span><kbd>Ctrl+E</kbd>`;
     document.body.appendChild(toggleBtn);
 
-    // Editor panel
+    // Editor panel (clean 2-bar minimalist studio)
     const panel = document.createElement("aside");
     panel.id = "rh-editor-panel";
     panel.setAttribute("aria-label", "Markdown 实时编辑器");
@@ -532,34 +532,33 @@
       <div class="rh-header">
         <div class="rh-header-left">
           <div class="rh-tabs" role="tablist">
-            <button type="button" class="rh-tab rh-active" data-mode="single" role="tab">单页编辑</button>
-            <button type="button" class="rh-tab" data-mode="full" role="tab">全文源码</button>
+            <button type="button" class="rh-tab rh-active" data-mode="single" role="tab">单页</button>
+            <button type="button" class="rh-tab" data-mode="full" role="tab">全文</button>
           </div>
+          <select class="rh-slide-select" id="rh-slide-select" aria-label="跳转页面"></select>
         </div>
         <div class="rh-header-right">
+          <span class="rh-save-state" id="rh-save-state">已同步</span>
           <label class="rh-autosave-label" title="停顿 1.2 秒后自动保存到本地文件">
-            <input type="checkbox" id="rh-autosave-chk">自动保存
+            <input type="checkbox" id="rh-autosave-chk">自动
           </label>
           <button type="button" class="rh-btn rh-btn-primary" id="rh-save-btn" title="保存到磁盘 (Ctrl+S)">保存</button>
-          <button type="button" class="rh-btn rh-btn-icon" id="rh-download-btn" title="下载 _index.md">⬇</button>
-          <button type="button" class="rh-btn rh-btn-icon" id="rh-close-btn" title="退出编辑模式 (Ctrl+E)">✕</button>
+          <button type="button" class="rh-btn rh-btn-icon" id="rh-download-btn" title="下载 Markdown 文件" aria-label="下载"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+          <button type="button" class="rh-btn rh-btn-icon" id="rh-close-btn" title="退出编辑模式 (Ctrl+E)" aria-label="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
-      </div>
-      <div class="rh-subbar">
-        <select class="rh-slide-select" id="rh-slide-select" aria-label="跳转页面"></select>
-        <button type="button" class="rh-btn" id="rh-add-slide-btn" title="在当前页后插入新幻灯片">+ 新建页</button>
-        <button type="button" class="rh-btn rh-btn-danger" id="rh-del-slide-btn" title="删除当前幻灯片">删除</button>
       </div>
       <div class="rh-toolbar">
         <button type="button" class="rh-tool-btn" data-insert="h3">标题</button>
         <button type="button" class="rh-tool-btn" data-insert="bullet">要点</button>
         <button type="button" class="rh-tool-btn" data-insert="bold">加粗</button>
         <button type="button" class="rh-tool-btn" data-insert="table">表格</button>
-        <button type="button" class="rh-tool-btn" data-insert="code">代码块</button>
+        <button type="button" class="rh-tool-btn" data-insert="code">代码</button>
         <button type="button" class="rh-tool-btn" data-insert="mermaid">流程图</button>
         <button type="button" class="rh-tool-btn" data-insert="wrap" id="rh-softwrap-btn" title="切换自动换行">折行</button>
         <span class="rh-toolbar-spacer"></span>
-        <span class="rh-save-state" id="rh-save-state">已同步</span>
+        <button type="button" class="rh-tool-btn" id="rh-add-slide-btn" title="在当前页后插入新幻灯片">+ 新建页</button>
+        <span class="rh-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" class="rh-tool-btn rh-btn-danger" id="rh-del-slide-btn" title="删除当前幻灯片">删除</button>
       </div>
       <div class="rh-workspace">
         <div class="rh-code-wrap" id="rh-code-wrap">
@@ -568,10 +567,10 @@
         </div>
         <div class="rh-notes-pane" id="rh-notes-pane">
           <div class="rh-notes-header" id="rh-notes-header">
-            <span>演讲者备注（{{% note %}}）</span>
+            <span>演讲备注（{{% note %}}）</span>
             <span id="rh-notes-toggle-icon">▾</span>
           </div>
-          <textarea class="rh-notes-textarea" id="rh-notes-editor" spellcheck="false" placeholder="填写这一页的演讲者口播备注（不会显示在幻灯片正文，按 S 打开演讲者视图可见）..."></textarea>
+          <textarea class="rh-notes-textarea" id="rh-notes-editor" spellcheck="false" placeholder="填写本页演讲备注（不会显示在幻灯片正文，按 S 打开演讲者视图可见）..."></textarea>
         </div>
       </div>
       <div class="rh-footer">
@@ -1049,7 +1048,7 @@
           const wrapped = mainEditor.classList.toggle("rh-wrap-soft");
           const wrapEl = panel.querySelector("#rh-code-wrap");
           if (wrapEl) wrapEl.classList.toggle("rh-soft-mode", wrapped);
-          btn.style.color = wrapped ? "#38bdf8" : "";
+          btn.classList.toggle("rh-tool-active", wrapped);
         }
       });
     });
@@ -1352,11 +1351,47 @@
     }
 
     // -------------------------------------------------------------------------
-    // 9. Open / Close Edit Mode & Drag Splitter
+    // 9. Theme Palette Alignment, Open / Close Edit Mode & Drag Splitter
     // -------------------------------------------------------------------------
+
+    function parseRgb(str) {
+      const m = String(str || "").match(/rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)/);
+      return m ? [parseInt(m[1], 10), parseInt(m[2], 10), parseInt(m[3], 10)] : null;
+    }
+
+    function syncThemePalette() {
+      const revealEl = document.querySelector(".reveal");
+      const controlsEl = document.querySelector(".reveal .controls") || document.querySelector(".reveal .progress");
+      let isDark = !!(revealEl && revealEl.classList.contains("has-dark-background"));
+      if (!isDark) {
+        const bgRgb = parseRgb(getComputedStyle(document.body).backgroundColor);
+        if (bgRgb) {
+          const lum = (0.299 * bgRgb[0] + 0.587 * bgRgb[1] + 0.114 * bgRgb[2]) / 255;
+          isDark = lum < 0.35;
+        }
+      }
+      [panel, toggleBtn, splitter, toast].forEach((el) => el.classList.toggle("rh-theme-dark", isDark));
+
+      if (controlsEl) {
+        const accentColor = getComputedStyle(controlsEl).color;
+        const rgb = parseRgb(accentColor);
+        // Ignore pure black/white fallback colors; inherit vivid theme accent (e.g. #FF4081)
+        if (rgb) {
+          const spread = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
+          if (spread > 24) {
+            document.documentElement.style.setProperty("--rh-accent", accentColor);
+            document.documentElement.style.setProperty(
+              "--rh-accent-soft",
+              `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${isDark ? 0.18 : 0.1})`
+            );
+          }
+        }
+      }
+    }
 
     function setOpen(nextOpen) {
       isOpen = !!nextOpen;
+      syncThemePalette();
       document.body.classList.toggle("rh-edit-open", isOpen);
       hookLiveReload();
 
@@ -1465,12 +1500,14 @@
         keyboardCondition: (ev) => !(ev && ev.target && ev.target.closest && ev.target.closest("#rh-editor-panel")),
       });
       Reveal.on("slidechanged", (ev) => {
+        syncThemePalette();
         if (suppressSlideChanged || !isOpen) return;
         const clamped = clampIndices(ev.indexh, ev.indexv);
         curH = clamped.h;
         curV = clamped.v;
         loadCurrentSlideIntoEditor();
       });
+      syncThemePalette();
       hookLiveReload();
 
       if (new URLSearchParams(window.location.search).get("edit") === "1") {
