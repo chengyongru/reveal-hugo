@@ -49,5 +49,8 @@
          create layouts/partials/{section}/reveal-hugo/body.html -->
     {{- $sectionBodyPartial := printf "%s/reveal-hugo/body" (.Page.Section | default "home") -}}
     {{- if fileExists (printf "layouts/partials/%s.html" $sectionBodyPartial) -}}{{ partial $sectionBodyPartial . }}{{- end }}
+    {{- if hugo.IsServer -}}
+      {{- partial "layout/editor" . -}}
+    {{- end }}
   </body>
 </html>

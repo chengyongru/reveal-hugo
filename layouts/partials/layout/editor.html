@@ -1,0 +1,17 @@
+{{- $relPath := "" -}}
+{{- $absPath := "" -}}
+{{- $fileName := "" -}}
+{{- $rawSource := .Page.RawContent -}}
+{{- with .Page.File -}}
+  {{- $relPath = printf "content/%s" (replace .Path "\\" "/") -}}
+  {{- $absPath = .Filename -}}
+  {{- $fileName = .LogicalName -}}
+  {{- if fileExists $relPath -}}
+    {{- $rawSource = os.ReadFile $relPath -}}
+  {{- end -}}
+{{- end -}}
+<link rel="stylesheet" href="{{ "reveal-hugo/editor.css" | relURL }}" id="reveal_hugo_editor_css">
+<script type="text/javascript">
+  window.__REVEAL_HUGO_EDITOR__ = {{ dict "relPath" $relPath "absPath" $absPath "fileName" $fileName "source" $rawSource | jsonify | safeJS }};
+</script>
+<script type="text/javascript" src="{{ "reveal-hugo/editor.js" | relURL }}" defer></script>
