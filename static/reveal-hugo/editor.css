@@ -45,50 +45,8 @@
   --rh-scroll-thumb-hover: rgba(161, 161, 170, 0.4);
 }
 
-/* Discreet floating entry trigger (low visual presence during presentation) */
-#rh-edit-toggle {
-  position: fixed;
-  top: 16px;
-  right: 20px;
-  z-index: 95;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--rh-border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--rh-muted);
-  font-family: var(--rh-sans);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  backdrop-filter: blur(8px);
-  opacity: 0.45;
-  transition: opacity 0.16s ease, color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-}
-
-#rh-edit-toggle.rh-theme-dark {
-  background: rgba(12, 12, 14, 0.82);
-}
-
-#rh-edit-toggle:hover {
-  opacity: 1;
-  color: var(--rh-text);
-  border-color: var(--rh-border-strong);
-  background: var(--rh-bg);
-}
-
-body.rh-edit-open #rh-edit-toggle {
-  display: none;
-}
-
-html.reveal-print #rh-edit-toggle,
 html.reveal-print #rh-editor-panel,
 html.reveal-print #rh-editor-splitter,
-html.print-pdf #rh-edit-toggle,
 html.print-pdf #rh-editor-panel,
 html.print-pdf #rh-editor-splitter {
   display: none !important;

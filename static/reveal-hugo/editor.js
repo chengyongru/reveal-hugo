@@ -4,6 +4,7 @@
 
   const meta = window.__REVEAL_HUGO_EDITOR__;
   if (!meta || typeof meta.source !== "string") return;
+  if (/receiver/i.test(window.location.search)) return;
 
   const SAVE_ENDPOINT = "http://127.0.0.1:4322/__reveal_hugo_save";
   const PING_ENDPOINT = "http://127.0.0.1:4322/__reveal_hugo_ping";
@@ -516,14 +517,6 @@
       document.documentElement.style.setProperty("--rh-editor-w", savedWidth);
     }
 
-    // Floating toggle button (discreet monochrome pill)
-    const toggleBtn = document.createElement("button");
-    toggleBtn.id = "rh-edit-toggle";
-    toggleBtn.type = "button";
-    toggleBtn.title = "编辑模式 (Ctrl+E)";
-    toggleBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>编辑</span>`;
-    document.body.appendChild(toggleBtn);
-
     // Editor panel (single-bar modern minimalist studio)
     const panel = document.createElement("aside");
     panel.id = "rh-editor-panel";
@@ -558,7 +551,7 @@
           <button type="button" class="rh-icon-btn" id="rh-download-btn" title="导出 Markdown 文件" aria-label="导出">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           </button>
-          <button type="button" class="rh-icon-btn" id="rh-close-btn" title="退出编辑模式 (Ctrl+E)" aria-label="关闭">
+          <button type="button" class="rh-icon-btn" id="rh-close-btn" title="退出编辑模式 (E / Ctrl+E)" aria-label="关闭">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -1350,7 +1343,7 @@
           isDark = lum < 0.35;
         }
       }
-      [panel, toggleBtn, splitter, toast].forEach((el) => el.classList.toggle("rh-theme-dark", isDark));
+      [panel, splitter, toast].forEach((el) => el.classList.toggle("rh-theme-dark", isDark));
     }
 
     function setOpen(nextOpen) {
@@ -1383,7 +1376,6 @@
       }
     }
 
-    toggleBtn.addEventListener("click", () => setOpen(true));
     closeBtn.addEventListener("click", () => setOpen(false));
 
     // Splitter drag
@@ -1427,15 +1419,22 @@
       if (window.Reveal) Reveal.layout();
     });
 
-    // Global keyboard shortcuts (Ctrl/Cmd+E or Alt+E toggle, Ctrl/Cmd+S save)
+    // Global keyboard shortcuts (E when outside inputs, Ctrl/Cmd+E anywhere, Ctrl/Cmd+S save)
     window.addEventListener(
       "keydown",
       (e) => {
+        if (e.isComposing || isComposing || e.keyCode === 229) return;
         const key = e.key ? e.key.toLowerCase() : "";
-        const isToggle =
-          ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && key === "e") ||
-          (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && key === "e");
-        if (isToggle) {
+        const target = e.target;
+        const inEditable = !!(
+          target &&
+          ((target.closest && target.closest("#rh-editor-panel")) ||
+            /^(INPUT|TEXTAREA|SELECT)$/i.test(target.tagName) ||
+            target.isContentEditable)
+        );
+        const isPlainE = !inEditable && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && key === "e";
+        const isChordE = !e.repeat && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && key === "e";
+        if (isPlainE || isChordE) {
           e.preventDefault();
           e.stopPropagation();
           setOpen(!isOpen);
@@ -1450,10 +1449,13 @@
       true
     );
 
-    // Block Escape / Reveal keys while typing inside #rh-editor-panel
+    // Escape inside #rh-editor-panel blurs active input (without triggering Reveal overview) so E / arrow keys work next
     panel.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.stopPropagation();
+        if (!e.isComposing && !isComposing && document.activeElement && panel.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
       }
     });
 
@@ -1463,6 +1465,9 @@
       Reveal.configure({
         keyboardCondition: (ev) => !(ev && ev.target && ev.target.closest && ev.target.closest("#rh-editor-panel")),
       });
+      if (typeof Reveal.registerKeyboardShortcut === "function") {
+        Reveal.registerKeyboardShortcut("E", "Markdown edit mode");
+      }
       Reveal.on("slidechanged", (ev) => {
         syncThemePalette();
         if (suppressSlideChanged || !isOpen) return;
