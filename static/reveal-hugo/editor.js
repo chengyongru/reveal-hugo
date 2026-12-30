@@ -1423,8 +1423,6 @@
     window.addEventListener(
       "keydown",
       (e) => {
-        if (e.isComposing || isComposing || e.keyCode === 229) return;
-        const key = e.key ? e.key.toLowerCase() : "";
         const target = e.target;
         const inEditable = !!(
           target &&
@@ -1432,15 +1430,18 @@
             /^(INPUT|TEXTAREA|SELECT)$/i.test(target.tagName) ||
             target.isContentEditable)
         );
-        const isPlainE = !inEditable && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && key === "e";
-        const isChordE = !e.repeat && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && key === "e";
+        if (inEditable && (e.isComposing || isComposing || e.keyCode === 229)) return;
+        const key = e.key ? e.key.toLowerCase() : "";
+        const isKeyE = key === "e" || e.code === "KeyE";
+        const isPlainE = !inEditable && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && isKeyE;
+        const isChordE = !e.repeat && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && isKeyE;
         if (isPlainE || isChordE) {
           e.preventDefault();
           e.stopPropagation();
           setOpen(!isOpen);
           return;
         }
-        if (isOpen && (e.ctrlKey || e.metaKey) && !e.altKey && key === "s") {
+        if (isOpen && (e.ctrlKey || e.metaKey) && !e.altKey && (key === "s" || e.code === "KeyS")) {
           e.preventDefault();
           e.stopPropagation();
           saveToDisk(false);
